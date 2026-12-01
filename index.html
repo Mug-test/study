@@ -64,6 +64,8 @@
       color: #5c4d44;
     }
     .code-val { font-weight: 700; font-size: 16px; color: #2c221e; letter-spacing: 1px; }
+    .link-box { gap: 10px; }
+    .link-val { font-size: 12px; color: #5c4d44; word-break: break-all; min-width: 0; }
     .btn-copy {
       background: #fff;
       border: 1px solid #d4c4b5;
@@ -72,6 +74,8 @@
       font-size: 12px;
       color: #5c402e;
       cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .btn-copy:active { background: #f5ede4; }
     .btn-go {
@@ -101,13 +105,17 @@
     <div class="header">
       <span class="brand-tag">☕ 马克杯测试</span>
       <h1>学习四件套 · 测评中心</h1>
-      <p>点击下方按钮进入对应测试，如需密码请先一键复制</p>
+      <p>点「开始测试」直接进入，或复制链接到浏览器打开；需要密码的先一键复制</p>
     </div>
 
     <!-- 测试 1 -->
     <div class="card">
       <div class="card-top">
         <span class="title">1. 语言思维测试</span>
+      </div>
+      <div class="code-box link-box">
+        <span class="link-val">https://mug-test.github.io/language/mind/</span>
+        <button class="btn-copy" onclick="copyCode('https://mug-test.github.io/language/mind/', this)">复制链接</button>
       </div>
       <a class="btn-go" href="https://mug-test.github.io/language/mind/">开始测试 →</a>
     </div>
@@ -122,6 +130,10 @@
         <span>测试密码：<strong class="code-val">2920</strong></span>
         <button class="btn-copy" onclick="copyCode('2920', this)">复制密码</button>
       </div>
+      <div class="code-box link-box">
+        <span class="link-val">https://mug-test.github.io/learning-test/</span>
+        <button class="btn-copy" onclick="copyCode('https://mug-test.github.io/learning-test/', this)">复制链接</button>
+      </div>
       <a class="btn-go" href="https://mug-test.github.io/learning-test/">开始测试 →</a>
     </div>
 
@@ -134,6 +146,10 @@
       <div class="code-box">
         <span>测试密码：<strong class="code-val">4826</strong></span>
         <button class="btn-copy" onclick="copyCode('4826', this)">复制密码</button>
+      </div>
+      <div class="code-box link-box">
+        <span class="link-val">https://mug-test.github.io/motivation-test/</span>
+        <button class="btn-copy" onclick="copyCode('https://mug-test.github.io/motivation-test/', this)">复制链接</button>
       </div>
       <a class="btn-go" href="https://mug-test.github.io/motivation-test/">开始测试 →</a>
     </div>
@@ -148,6 +164,10 @@
         <span>兑换码：<strong class="code-val">3431</strong></span>
         <button class="btn-copy" onclick="copyCode('3431', this)">复制兑换码</button>
       </div>
+      <div class="code-box link-box">
+        <span class="link-val">https://mug-test.github.io/talent-test/</span>
+        <button class="btn-copy" onclick="copyCode('https://mug-test.github.io/talent-test/', this)">复制链接</button>
+      </div>
       <a class="btn-go" href="https://mug-test.github.io/talent-test/">开始测试 →</a>
     </div>
 
@@ -159,8 +179,9 @@
 
   <script>
     function copyCode(text, btn) {
-      navigator.clipboard.writeText(text).then(() => {
-        const old = btn.innerText;
+      const done = () => {
+        const old = btn.dataset.label || btn.innerText;
+        btn.dataset.label = old;
         btn.innerText = '已复制 ✓';
         btn.style.color = '#26874e';
         btn.style.borderColor = '#26874e';
@@ -169,7 +190,22 @@
           btn.style.color = '#5c402e';
           btn.style.borderColor = '#d4c4b5';
         }, 1500);
-      });
+      };
+      const fallback = () => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        try { document.execCommand('copy'); done(); } catch (e) { prompt('请长按复制：', text); }
+        document.body.removeChild(ta);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else { fallback(); }
     }
   </script>
 </body>
