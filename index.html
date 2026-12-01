@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>马克杯测试 - 学习四件套</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #faf7f2;
+      color: #2c221e;
+      padding: 28px 16px 44px;
+      line-height: 1.5;
+    }
+    .container { max-width: 480px; margin: 0 auto; }
+    .header { text-align: center; margin-bottom: 24px; }
+    .brand-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #8c583a;
+      background: #f2e6d8;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+    .header h1 { font-size: 22px; font-weight: 700; color: #2c221e; margin-bottom: 6px; }
+    .header p { font-size: 13px; color: #7a6a60; }
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 3px 12px rgba(92, 64, 46, 0.05);
+      border: 1px solid #efe7dd;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .title { font-size: 16px; font-weight: 600; color: #2c221e; }
+    .badge {
+      font-size: 12px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: #fdf0e6;
+      color: #c2652b;
+      font-weight: 500;
+    }
+    .badge.free { background: #eaf6ee; color: #26874e; }
+    .code-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #fbf9f6;
+      border: 1px dashed #dccfc2;
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      color: #5c4d44;
+    }
+    .code-val { font-weight: 700; font-size: 16px; color: #2c221e; letter-spacing: 1px; }
+    .btn-copy {
+      background: #fff;
+      border: 1px solid #d4c4b5;
+      border-radius: 6px;
+      padding: 4px 11px;
+      font-size: 12px;
+      color: #5c402e;
+      cursor: pointer;
+    }
+    .btn-copy:active { background: #f5ede4; }
+    .btn-go {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: #6f4e37;
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 11px 0;
+      border-radius: 10px;
+    }
+    .btn-go:active { opacity: 0.9; }
+    .tips {
+      margin-top: 22px;
+      font-size: 12px;
+      color: #8c7b70;
+      text-align: center;
+      line-height: 1.8;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <span class="brand-tag">☕ 马克杯测试</span>
+      <h1>学习四件套 · 测评中心</h1>
+      <p>点击下方按钮进入对应测试，如需密码请先一键复制</p>
+    </div>
+
+    <!-- 测试 1 -->
+    <div class="card">
+      <div class="card-top">
+        <span class="title">1. 语言思维测试</span>
+        <span class="badge free">免密直达</span>
+      </div>
+      <a class="btn-go" href="https://mug-test.github.io/language/mind/">开始测试 →</a>
+    </div>
+
+    <!-- 测试 2 -->
+    <div class="card">
+      <div class="card-top">
+        <span class="title">2. 学习方式测试</span>
+        <span class="badge">需输入密码</span>
+      </div>
+      <div class="code-box">
+        <span>测试密码：<strong class="code-val">2920</strong></span>
+        <button class="btn-copy" onclick="copyCode('2920', this)">复制密码</button>
+      </div>
+      <a class="btn-go" href="https://mug-test.github.io/learning-test/">开始测试 →</a>
+    </div>
+
+    <!-- 测试 3 -->
+    <div class="card">
+      <div class="card-top">
+        <span class="title">3. 学习动力测试</span>
+        <span class="badge">需输入密码</span>
+      </div>
+      <div class="code-box">
+        <span>测试密码：<strong class="code-val">4826</strong></span>
+        <button class="btn-copy" onclick="copyCode('4826', this)">复制密码</button>
+      </div>
+      <a class="btn-go" href="https://mug-test.github.io/motivation-test/">开始测试 →</a>
+    </div>
+
+    <!-- 测试 4 -->
+    <div class="card">
+      <div class="card-top">
+        <span class="title">4. AI天赋测试</span>
+        <span class="badge">需输入兑换码</span>
+      </div>
+      <div class="code-box">
+        <span>兑换码：<strong class="code-val">3431</strong></span>
+        <button class="btn-copy" onclick="copyCode('3431', this)">复制兑换码</button>
+      </div>
+      <a class="btn-go" href="https://mug-test.github.io/talent-test/">开始测试 →</a>
+    </div>
+
+    <div class="tips">
+      💡 输入密码 / 兑换码时请勿包含空格<br />
+      若在微信内无法正常打开，请点击右上角「在浏览器打开」
+    </div>
+  </div>
+
+  <script>
+    function copyCode(text, btn) {
+      navigator.clipboard.writeText(text).then(() => {
+        const old = btn.innerText;
+        btn.innerText = '已复制 ✓';
+        btn.style.color = '#26874e';
+        btn.style.borderColor = '#26874e';
+        setTimeout(() => {
+          btn.innerText = old;
+          btn.style.color = '#5c402e';
+          btn.style.borderColor = '#d4c4b5';
+        }, 1500);
+      });
+    }
+  </script>
+</body>
+</html>
